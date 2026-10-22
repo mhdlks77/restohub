@@ -7,6 +7,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class RestohubBackendApplication {
 
     public static void main(String[] args) {
+        System.out.println("Hello");
         SpringApplication.run(RestohubBackendApplication.class, args);
     }
 
