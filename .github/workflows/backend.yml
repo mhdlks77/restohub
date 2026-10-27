@@ -37,7 +37,7 @@ jobs:
         run: docker build -t $ECR_REPOSITORY:${{ github.sha }} .
 
       - name: Scan image
-        uses: aquasecurity/trivy-action@<full-commit-sha>
+        uses: aquasecurity/trivy-action@8f28faec26515256b6d22074d1d2a8986f4cbd87
         with:
           image-ref: ${{ env.ECR_REPOSITORY }}:${{ github.sha }}
           severity: CRITICAL,HIGH
