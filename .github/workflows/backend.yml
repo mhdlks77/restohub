@@ -34,7 +34,7 @@ jobs:
         run: ./mvnw -B verify
 
       - name: Build image
-        run: docker build -t $ECR_REPOSITORY:${{ github.sha }} .
+        run: docker build --provenance=false -t $ECR_REPOSITORY:${{ github.sha }} .
 
       - name: Scan image
         uses: aquasecurity/trivy-action@8f28faec26515256b6d22074d1d2a8986f4cbd87
