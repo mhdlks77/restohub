@@ -18,3 +18,19 @@ output "public_subnet_ids" {
 output "private_subnet_ids" {
   value = aws_subnet.private_subnet[*].id
 }
+
+#RDS Outputs
+#rds address
+output "rds_address" {
+  value = aws_db_instance.rds_instance.address
+}
+
+# where the password is stored for the ECS task definition to access the RDS instance
+output "rds_secret_arn" {
+  value = aws_db_instance.rds_instance.master_user_secret[0].secret_arn
+}
+
+# ALB Outputs
+output "alb_dns_name" {
+  value = aws_lb.alb.dns_name
+}
